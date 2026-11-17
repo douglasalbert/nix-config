@@ -27,7 +27,6 @@
       "gstreamer-runtime"
       "handbrake-app"
       "mac-mouse-fix"
-      "rustdesk"
     ];
   };
 }

@@ -28,7 +28,6 @@
       "handbrake-app"
       "lm-studio"
       "mac-mouse-fix"
-      "rustdesk"
     ];
   };
 }
