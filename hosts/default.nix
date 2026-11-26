@@ -16,6 +16,13 @@
     home = "/Users/da";
   };
 
+  # Rex support: prepend Rex's bin dir to PATH when running inside Rex
+  environment.interactiveShellInit = ''
+    if [ -n "$REX_BIN_DIR" ]; then
+      export PATH="$REX_BIN_DIR:$PATH"
+    fi
+  '';
+
   # Homebrew integration for casks and packages not in nixpkgs
   homebrew = {
     enable = true;
