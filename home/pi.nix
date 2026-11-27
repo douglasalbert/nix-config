@@ -92,10 +92,9 @@ let
     }
   ];
 
-  provider = baseUrl: {
-    inherit baseUrl models;
+  provider = baseUrl: apiKey: {
+    inherit baseUrl models apiKey;
     api = "openai-completions";
-    apiKey = "none";
   };
 
   isStudio = hostname == "daMacStudio";
@@ -119,11 +118,14 @@ in
   home.file.".pi/agent/models.json".text = builtins.toJSON {
     "$schema" = "https://pi.dev/schemas/models.schema.json";
     providers = {
-      aperture = provider "https://aperture.caracal-mora.ts.net/v1";
+      # Aperture adds the upstream oMLX key itself.
+      aperture = provider "https://aperture.caracal-mora.ts.net/v1" "none";
     }
     // lib.optionalAttrs isStudio {
       # Direct to oMLX, bypassing Aperture (fallback if the gateway is down).
-      omlx = provider "http://127.0.0.1:8000/v1";
+      # oMLX requires an API key. This is the inference-only sub key (it cannot
+      # reach admin routes); pi reads it from the login Keychain when first needed.
+      omlx = provider "http://127.0.0.1:8000/v1" "!security find-generic-password -s omlx-api-key -w";
       lmstudio = {
         baseUrl = "http://localhost:1234/v1";
         api = "openai-completions";
