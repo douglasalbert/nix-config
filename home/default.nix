@@ -8,6 +8,7 @@
     ./vim.nix
     ./nvim.nix
     ./ghostty.nix
+    ./pi.nix
   ];
 
   home.username = "da";

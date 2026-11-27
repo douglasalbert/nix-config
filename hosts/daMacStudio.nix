@@ -1,6 +1,16 @@
 { ... }:
 
 {
+  # Let the GPU wire more of the 512 GB for oMLX. The macOS default (Metal's
+  # recommended working set, ~464 GiB) caps oMLX below what two resident models
+  # plus their KV caches need. 498073 MB (~486 GiB) is the value oMLX's memory
+  # enforcer suggests, leaving ~25 GiB for macOS. Resets on reboot, hence a
+  # boot-time daemon; check with `sysctl iogpu.wired_limit_mb`.
+  launchd.daemons.iogpu-wired-limit.serviceConfig = {
+    ProgramArguments = [ "/usr/sbin/sysctl" "-w" "iogpu.wired_limit_mb=498073" ];
+    RunAtLoad = true;
+  };
+
   homebrew = {
 
     taps = [
