@@ -1,6 +1,6 @@
 cpu: 16
 disk: 200
-memory: 32
+memory: 8
 arch: aarch64
 runtime: docker
 hostname: colima

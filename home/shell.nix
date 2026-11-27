@@ -2,12 +2,12 @@
 
 let
   shellAliases = {
-    # Docker
-    dk = "docker";
-    dkps = "docker ps";
-    dki = "docker inspect";
-    dkr = "docker restart";
-    dkl = "docker logs --tail=20 -f";
+    # Containers: Apple's `container` (a VM per container) is the default backend.
+    # docker/compose still work against colima, which is installed but not started.
+    dk = "container";
+    dkps = "container ls";
+    dki = "container inspect";
+    dkl = "container logs -n 20 -f";
     dkc = "docker-compose";
 
     # Filesystem
