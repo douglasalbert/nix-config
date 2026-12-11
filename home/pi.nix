@@ -58,6 +58,32 @@ let
       compat = chatTemplateThinking;
     }
     {
+      # oMLX's default model since 2026-12-10 (oQ8e, ~60 GB). Sampling from the
+      # model's generation_config: temperature 1.0, top_p 0.95, top_k 20.
+      # 1M native context; capped at 256K here like the others. Effort levels
+      # are low / high / xhigh (high is the template default). Needs oMLX
+      # >= 0.8.5 with Trust Remote Code on.
+      id = "Qwen4-35B-A3B-oQ8e-mtp";
+      name = "Qwen4 35B A3B (Studio)";
+      reasoning = true;
+      input = [ "text" ];
+      contextWindow = 262144;
+      maxTokens = 65536;
+      cost = zeroCost;
+      samplingParams = {
+        temperature = 1.0;
+        top_p = 0.95;
+        top_k = 20;
+      };
+      thinkingLevelMap = {
+        minimal = null;
+        low = "low";
+        medium = "high";
+        high = "xhigh";
+      };
+      compat = chatTemplateThinking;
+    }
+    {
       # Model card: 262,144 native context. Thinking: temperature 1.0,
       # top_p 0.95, top_k 20, min_p 0, presence_penalty 0. Non-thinking:
       # temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5.
